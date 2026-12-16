@@ -218,3 +218,21 @@ def decide_approval(approval_id: str, body: ApprovalDecision):
         )
         conn.commit()
     return {"id": approval_id, "status": body.decision, "executed": False}
+
+
+from fastapi.responses import FileResponse
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+    return FileResponse(ROOT.parent / "index.html")
+
+
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def web_manifest():
+    return FileResponse(ROOT.parent / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    return FileResponse(ROOT.parent / "sw.js", media_type="application/javascript")
