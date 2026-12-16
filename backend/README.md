@@ -19,7 +19,7 @@ ollama pull llama3.2:3b
 uvicorn app:app --host 127.0.0.1 --port 8787
 ```
 
-API health: `http://127.0.0.1:8787/api/health`
+Open the dashboard on the same PC: `http://127.0.0.1:8787/`  \nAPI health: `http://127.0.0.1:8787/api/health`
 
 ## API
 - `POST /api/chat` — sends a prompt to the local model and includes recent saved memories.
@@ -34,4 +34,4 @@ API health: `http://127.0.0.1:8787/api/health`
 - The approval queue is a record/review mechanism only; no external action executor is connected.
 - Memory is stored on the PC running this service and is not yet synchronized with the browser dashboard.
 - Model quality and speed depend on your computer and selected Ollama model.
-- The static GitHub Pages dashboard does not automatically connect to this local API yet. A secure bridge and explicit pairing flow are required before connecting a remote phone.
+- When the dashboard is opened from `http://127.0.0.1:8787/` on the same PC, it detects the backend and sends ordinary chat prompts to Ollama. Browser-only task data stays in that browser. The `remember` command also writes a copy to the PC SQLite database.\n- A GitHub Pages tab on a phone cannot safely call this localhost backend. Remote phone-to-PC access needs a separately designed authenticated HTTPS bridge; do not expose this unauthenticated local API to the public internet.\n- The backend serves only the dashboard, manifest and service worker files explicitly; it does not publish the backend source or database.
